@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Plates of Hope</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-utensils"></i>
+                <span>Plates of Hope</span>
+            </div>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>Welcome to Plates of Hope</h1>
+                    <p>Choose your role to get started</p>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="role-selection">
+                    <div class="role-option" onclick="selectRole('organization')">
+                        <div class="role-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Organization</h3>
+                        <p>Coordinate food redistribution, manage donors and acceptors, monitor the entire process.</p>
+                        <div class="role-features">
+                            <span class="feature-tag">User Verification</span>
+                            <span class="feature-tag">Analytics Dashboard</span>
+                            <span class="feature-tag">Process Monitoring</span>
+                        </div>
+                    </div>
+
+                    <div class="role-option" onclick="selectRole('donor')">
+                        <div class="role-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Donor</h3>
+                        <p>Share surplus food, help reduce waste, and make a positive impact in your community.</p>
+                        <div class="role-features">
+                            <span class="feature-tag">Easy Listing</span>
+                            <span class="feature-tag">Real-time Notifications</span>
+                            <span class="feature-tag">Impact Tracking</span>
+                        </div>
+                    </div>
+
+                    <div class="role-option" onclick="selectRole('acceptor')">
+                        <div class="role-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Acceptor</h3>
+                        <p>Request food support, receive notifications about nearby surplus food, coordinate pickups.</p>
+                        <div class="role-features">
+                            <span class="feature-tag">Need-based Requests</span>
+                            <span class="feature-tag">Nearby Alerts</span>
+                            <span class="feature-tag">Pickup Coordination</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <div class="login-form-container" id="loginFormContainer" style="display: none;">
+                    <div class="form-header">
+                        <h2 id="formTitle">Login as <span id="selectedRole"></span></h2>
+                        <p id="formDescription">Enter your credentials to access your dashboard</p>
+                    </div>
+
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe" name="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">Login</button>
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" onclick="showRegistration()">Register here</a></p>
+                            <p><a href="#" onclick="forgotPassword()">Forgot your password?</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Registration Form -->
+                <div class="registration-form-container" id="registrationFormContainer" style="display: none;">
+                    <div class="form-header">
+                        <h2 id="regFormTitle">Register as <span id="regSelectedRole"></span></h2>
+                        <p id="regFormDescription">Create your account to start making a difference</p>
+                    </div>
+
+                    <form id="registrationForm" onsubmit="handleRegistration(event)">
+                        <div class="form-group">
+                            <label for="regName">Full Name / Organization Name</label>
+                            <input type="text" id="regName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email Address</label>
+                            <input type="email" id="regEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPhone">Phone Number</label>
+                            <input type="tel" id="regPhone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regLocation">Location (City, State)</label>
+                            <input type="text" id="regLocation" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" name="password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirm Password</label>
+                            <input type="password" id="regConfirmPassword" name="confirmPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="regTerms" name="terms" required>
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">Create Account</button>
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Welcome to Plates of Hope!</h2>
+                    <p id="successText">Your account has been created successfully.</p>
+                    <button class="btn-primary" onclick="goToDashboard()">Go to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <span>Plates of Hope</span>
+                    </div>
+                    <p>Connecting hearts through food. Building communities, reducing waste, spreading hope.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Plates of Hope. All rights reserved. Made with ❤️ for a better world.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
